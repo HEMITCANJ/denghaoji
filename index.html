@@ -222,14 +222,81 @@
     margin-top: 24px;
   }
 
-  /* ---------- Product render (the single system shadow) ---------- */
-  .render {
-    margin-top: 64px;
-    font-size: 160px;
-    line-height: 1;
-    display: inline-block;
-    filter: drop-shadow(3px 5px 15px rgba(0, 0, 0, 0.22));
+  /* ---------- 3D 虚拟投影 ---------- */
+  .projection-stage {
+    position: relative;
+    height: 380px;
+    margin-top: 48px;
+    perspective: 1000px;
+    perspective-origin: 50% 42%;
+    cursor: grab;
+    touch-action: none;
     user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+  }
+  .projection-stage:active { cursor: grabbing; }
+  .projection-stage:focus-visible {
+    outline: 2px solid var(--primary-focus);
+    outline-offset: 4px;
+    border-radius: 18px;
+  }
+  .projection {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(8deg) rotateY(-60deg);
+    will-change: transform;
+  }
+  .chicken-model {
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+  .cbox { position: absolute; transform-style: preserve-3d; }
+  .cface { position: absolute; inset: 0; }
+  .projection-beam {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    width: 260px;
+    height: 300px;
+    transform: translateX(-50%);
+    background: rgba(0, 102, 204, 0.06);
+    clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  .projection-base {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    width: 250px;
+    height: 56px;
+    transform: translateX(-50%);
+    border: 2px solid rgba(0, 102, 204, 0.35);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .projection-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    width: 200px;
+    height: 34px;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 50%;
+    filter: blur(14px);
+    pointer-events: none;
+  }
+  .drag-hint {
+    font-size: 14px;
+    line-height: 1.43;
+    letter-spacing: -0.224px;
+    color: var(--body-muted-48);
+    margin-top: 17px;
   }
 
   /* ---------- Stat / utility cards ---------- */
@@ -430,6 +497,11 @@
   }
   @media (max-width: 640px) {
     .tile { padding: 48px 20px; }
+    .projection-stage { height: 300px; }
+    .chicken-model { transform: scale(0.62); }
+    .projection-beam { width: 180px; height: 210px; }
+    .projection-base { width: 170px; height: 40px; }
+    .projection-shadow { width: 140px; }
     h1 { font-size: 34px; }
     .lead { font-size: 21px; }
     .lead-airy { font-size: 19px; }
@@ -480,7 +552,16 @@
         <button class="btn btn-primary" data-goto="intro">了解更多</button>
         <button class="btn btn-secondary" data-goto="summary">直接看总结</button>
       </div>
-      <div class="render" role="img" aria-label="邓浩鸡生物产品渲染图">🐔</div>
+      <div class="projection-stage" id="projStage" role="img" tabindex="0"
+           aria-label="邓浩鸡生物 3D 虚拟投影：一只非常丑的黑色鸡，可拖动旋转">
+        <div class="projection-beam"></div>
+        <div class="projection-shadow"></div>
+        <div class="projection-base"></div>
+        <div class="projection" id="projection">
+          <div class="chicken-model" id="chickenModel"></div>
+        </div>
+      </div>
+      <p class="drag-hint">按住拖动 · 上下左右旋转查看这只丑黑鸡</p>
     </div>
   </section>
 
@@ -703,6 +784,142 @@
 </footer>
 
 <script>
+  /* ---------- 3D 虚拟投影：丑黑鸡模型（纯 CSS 3D 方块拼装） ---------- */
+  (function buildChicken() {
+    const host = document.getElementById('chickenModel');
+
+    function shade(hex, f) {
+      const n = parseInt(hex.slice(1), 16);
+      const ch = v => Math.min(255, Math.round(v * f));
+      return `rgb(${ch(n >> 16 & 255)},${ch(n >> 8 & 255)},${ch(n & 255)})`;
+    }
+
+    // w,h,d = 尺寸；x,y,z = 中心坐标；color = 基色；rot = 可选旋转
+    function box(w, h, d, x, y, z, color, rot) {
+      const el = document.createElement('div');
+      el.className = 'cbox';
+      el.style.cssText =
+        `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h / 2}px;` +
+        `transform:translate3d(${x}px,${y}px,${z}px)${rot ? ' ' + rot : ''};`;
+      const faces = [
+        [w, h, `translateZ(${d / 2}px)`, 1.0],
+        [w, h, `rotateY(180deg) translateZ(${d / 2}px)`, 0.5],
+        [d, h, `rotateY(90deg) translateZ(${w / 2}px)`, 0.72],
+        [d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, 0.6],
+        [w, d, `rotateX(90deg) translateZ(${h / 2}px)`, 1.35],
+        [w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, 0.38]
+      ];
+      for (const [fw, fh, t, f] of faces) {
+        const face = document.createElement('div');
+        face.className = 'cface';
+        face.style.cssText =
+          `width:${fw}px;height:${fh}px;left:${(w - fw) / 2}px;top:${(h - fh) / 2}px;` +
+          `transform:${t};background:${shade(color, f)};`;
+        el.appendChild(face);
+      }
+      host.appendChild(el);
+    }
+
+    const BLACK = '#1a1a1a';   // 身体
+    const FEATHER = '#111111'; // 翅膀尾巴
+    const LEG = '#f5a623';     // 腿
+    const BEAK = '#f5a623';    // 喙
+    const BEAK_DK = '#d9891c'; // 喙（下）
+    const RED = '#c93a3a';     // 鸡冠肉髯
+    const EYE = '#f5f5f7';     // 眼白
+    const PUPIL = '#0a0a0a';   // 瞳孔
+
+    // —— 身体 ——
+    box(120, 90, 100, 0, 0, 0, BLACK);
+    // —— 脖子 + 歪头 ——
+    box(40, 40, 40, 58, -48, 0, BLACK, 'rotateZ(-6deg)');
+    box(68, 62, 62, 84, -88, 0, BLACK, 'rotateZ(-8deg)');
+    // —— 歪张的喙（上下分离，合不拢）——
+    box(34, 14, 22, 130, -82, 0, BEAK, 'rotateZ(-8deg)');
+    box(28, 10, 18, 127, -64, 0, BEAK_DK, 'rotateZ(6deg)');
+    // —— 鸡冠（三瓣，歪的）——
+    box(14, 24, 12, 60, -126, 0, RED, 'rotateZ(-14deg)');
+    box(15, 30, 12, 81, -132, 0, RED, 'rotateZ(-3deg)');
+    box(14, 24, 12, 101, -125, 0, RED, 'rotateZ(10deg)');
+    // —— 肉髯 ——
+    box(11, 20, 9, 124, -54, 8, RED, 'rotateZ(12deg)');
+    box(10, 17, 9, 122, -56, -8, RED, 'rotateZ(4deg)');
+    // —— 大小眼（一高一低，斗鸡眼）——
+    box(16, 16, 6, 97, -97, -34, EYE);   // 远侧小眼
+    box(22, 22, 6, 92, -91, 34, EYE);    // 近侧大眼（凸出）
+    box(7, 7, 4, 101, -95, -37, PUPIL);  // 瞳孔偏上
+    box(10, 10, 4, 95, -87, 38, PUPIL);  // 瞳孔偏下（斗鸡眼）
+    // —— 翅膀（一边耷拉）——
+    box(75, 52, 10, 0, 6, 54, FEATHER, 'rotateZ(8deg)');
+    box(75, 52, 10, 0, 2, -54, FEATHER, 'rotateZ(-3deg)');
+    // —— 翘尾巴（三根乱毛）——
+    box(50, 16, 30, -78, -62, 0, FEATHER, 'rotateZ(38deg)');
+    box(46, 14, 24, -86, -44, 0, FEATHER, 'rotateZ(64deg)');
+    box(44, 14, 28, -68, -76, 0, FEATHER, 'rotateZ(18deg)');
+    // —— 腿（一长一短，外八）——
+    box(11, 46, 11, 6, 68, 24, LEG, 'rotateZ(4deg)');
+    box(11, 40, 11, -22, 65, -24, LEG, 'rotateZ(-9deg)');
+    // —— 脚掌 ——
+    box(30, 9, 18, 13, 92, 24, BEAK_DK, 'rotateZ(2deg)');
+    box(30, 9, 18, -15, 84, -24, BEAK_DK, 'rotateZ(-6deg)');
+  })();
+
+  /* ---------- 拖拽旋转（鼠标 / 触摸 / 键盘） ---------- */
+  (function rotateProjection() {
+    const stage = document.getElementById('projStage');
+    const proj = document.getElementById('projection');
+    let rotX = 8, rotY = -60;
+    let idleSpin = true, dragging = false, pid = null, lastX = 0, lastY = 0;
+
+    const clampX = v => Math.max(-70, Math.min(70, v));
+    const apply = () => {
+      proj.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    };
+
+    stage.addEventListener('pointerdown', e => {
+      idleSpin = false;
+      dragging = true;
+      pid = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      stage.setPointerCapture(pid);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!dragging || e.pointerId !== pid) return;
+      rotY += (e.clientX - lastX) * 0.5;
+      rotX = clampX(rotX - (e.clientY - lastY) * 0.4);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      apply();
+    });
+    const end = e => {
+      if (e.pointerId !== pid) return;
+      dragging = false;
+      pid = null;
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+
+    // 键盘可达性：方向键旋转
+    stage.addEventListener('keydown', e => {
+      const step = 8;
+      if (e.key === 'ArrowLeft') { idleSpin = false; rotY -= step; }
+      else if (e.key === 'ArrowRight') { idleSpin = false; rotY += step; }
+      else if (e.key === 'ArrowUp') { idleSpin = false; rotX = clampX(rotX - step); }
+      else if (e.key === 'ArrowDown') { idleSpin = false; rotX = clampX(rotX + step); }
+      else return;
+      e.preventDefault();
+      apply();
+    });
+
+    // 未交互时缓慢自转（全息投影感）
+    (function spin() {
+      if (idleSpin) { rotY += 0.15; apply(); }
+      requestAnimationFrame(spin);
+    })();
+  })();
+
+  /* ---------- 分栏切换 ---------- */
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.panel');
 
