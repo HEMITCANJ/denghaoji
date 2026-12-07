@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>邓浩鸡生物 · 官方档案</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1e222c;
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff5c38;
+    --accent-2: #ffb020;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 70% -10%, #232838 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  header {
+    padding: 56px 20px 28px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent-2);
+    border: 1px solid var(--accent-2);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 18px;
+    opacity: .85;
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--muted); margin-top: 10px; font-size: 15px; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 26px auto 0;
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+  }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 16px;
+    padding: 10px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .tab:hover { color: var(--text); border-color: var(--accent); }
+  .tab.active {
+    background: linear-gradient(135deg, var(--accent), #ff8a3c);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(255,92,56,.35);
+  }
+
+  main {
+    max-width: 880px;
+    margin: 30px auto 70px;
+    padding: 0 20px;
+  }
+  section.panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: clamp(24px, 4vw, 44px);
+    animation: fade .35s ease;
+  }
+  section.panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: none;} }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 6px; height: 24px;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+  p { margin-bottom: 14px; color: #cdd3de; }
+  .muted { color: var(--muted); font-size: 14px; }
+
+  .hero-quote {
+    background: var(--panel-2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 22px;
+    font-size: 18px;
+    margin: 18px 0 24px;
+    font-style: italic;
+    color: var(--accent-2);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: .2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card h3 { font-size: 17px; margin-bottom: 8px; color: var(--accent-2); }
+  .card p { font-size: 14px; margin: 0; color: var(--muted); }
+
+  .stat-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .stat {
+    flex: 1;
+    min-width: 150px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+    padding: 18px 10px;
+  }
+  .stat b { display: block; font-size: 30px; color: var(--accent); }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  ul.clean { list-style: none; }
+  ul.clean li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+    color: #cdd3de;
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before { content: "🐔"; position: absolute; left: 0; }
+
+  .warning {
+    margin-top: 22px;
+    background: rgba(255,92,56,.1);
+    border: 1px solid rgba(255,92,56,.4);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #ffb9a6;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 0 20px 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">SPECIAL SPECIES FILE · 特种生物档案</div>
+  <h1>邓浩<span>鸡</span>生物</h1>
+  <div class="subtitle">一种令全世界静止站立即可触发骂声的神奇生物</div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="opening">开头</button>
+  <button class="tab" data-tab="intro">介绍</button>
+  <button class="tab" data-tab="summary">总结</button>
+</nav>
+
+<main>
+
+  <!-- 开头 -->
+  <section class="panel active" id="opening">
+    <h2>开头 · 遇见它之前</h2>
+    <div class="hero-quote">
+      "你什么都不用做，你只要站在那里——它就已经开始骂你了。"
+    </div>
+    <p>
+      在生物界的神秘名单上，有一种生物以「烦人」登峰造极。它没有锋利的爪牙，没有庞大的体型，
+      却凭一张停不下来的嘴，让无数观察者精神崩溃。它就是——<strong>邓浩鸡生物</strong>。
+    </p>
+    <p>
+      据不完全统计，与它共处一分钟，你的耳边将响起至少三十句不同程度的脏话；
+      而如果你选择原地不动，它不仅不会收敛，反而会认为你在「无视它」，从而开启第二轮轰炸。
+    </p>
+    <div class="stat-row">
+      <div class="stat"><b>99.7%</b><span>目击者出现头痛症状</span></div>
+      <div class="stat"><b>0 秒</b><span>触发反击所需时间</span></div>
+      <div class="stat"><b>∞</b><span>单次出脏话连续长度</span></div>
+    </div>
+    <p class="muted">点击上方「介绍」，深入了解这个脑回路清奇的生物。</p>
+  </section>
+
+  <!-- 介绍 -->
+  <section class="panel" id="intro">
+    <h2>介绍 · 它到底是个什么生物</h2>
+    <p>
+      邓浩鸡生物，学名不详（因为它拒绝配合任何命名仪式），是一种集<strong>烦人、暴躁、脑回路清奇</strong>
+      于一身的奇特物种。以下是它的四大核心特征：
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>特征一：极度烦人</h3>
+        <p>没有边界感，没有中场休息。你吃饭它骂，你走路它骂，你戴上耳机它骂得更大声。</p>
+      </div>
+      <div class="card">
+        <h3>特征二：出口成脏</h3>
+        <p>语言库里 99% 是脏话，剩下 1% 是用来组织下一句脏话的连接词。字幕组看到它直接罢工。</p>
+      </div>
+      <div class="card">
+        <h3>特征三：脑回路惊奇</h3>
+        <p>它的逻辑永远异于常人：你夸它，它骂你；你沉默，它骂你；你道歉，它骂得更起劲。</p>
+      </div>
+      <div class="card">
+        <h3>特征四：静止触发</h3>
+        <p>最可怕的一点——你站着一动不动，它都会骂你。站立本身，在它的世界观里就是一种挑衅。</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:34px;">实测场景还原</h2>
+    <ul class="clean">
+      <li>你刚走近 → 「哟，还敢过来？***！」</li>
+      <li>你站着不动 → 「站那儿装什么呢？***！」</li>
+      <li>你想开口说话 → 「你还敢还嘴？***！」</li>
+      <li>你转身想走 → 「跑了？***！」</li>
+      <li>你什么都不做 → 「什么都不做是吧？***！」</li>
+    </ul>
+
+    <div class="warning">
+      ⚠️ 安全提示：野外遭遇邓浩鸡生物时，请勿尝试与它讲道理。它的脑回路不支持该功能，
+      讲道理会被自动翻译成「你居然敢顶嘴」，从而触发超级加倍骂声。
+    </div>
+  </section>
+
+  <!-- 总结 -->
+  <section class="panel" id="summary">
+    <h2>总结 · 关于邓浩鸡生物</h2>
+    <p>
+      综上所述，邓浩鸡生物是一种<strong>烦人为本能、脏话为语言、清奇为脑回路、站立即挨骂</strong>的
+      珍稀（且令人头大）物种。它用一己之力证明了：生物的杀伤力，未必来自爪牙，也可能来自一张停不下来的嘴。
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>一句话总结</h3>
+        <p>它很烦人，它满嘴脏话，它脑回路惊奇，你站着不动它都骂你。</p>
+      </div>
+      <div class="card">
+        <h3>相处建议</h3>
+        <p>保持距离，捂好耳朵，放弃沟通。如果它开始骂了——恭喜，说明你还活着。</p>
+      </div>
+      <div class="card">
+        <h3>最终结论</h3>
+        <p>遇见它是运气，躲开它是本事，听完三十句脏话还能微笑的是圣人。</p>
+      </div>
+    </div>
+    <div class="hero-quote" style="margin-top:24px;">
+      "世界上只有一种生物，能让你站着不动也挨骂——邓浩鸡。"
+    </div>
+    <p class="muted">感谢浏览本档案 · 邓浩鸡生物研究所（虚构）出品</p>
+  </section>
+
+</main>
+
+<footer>© 2026 邓浩鸡生物科普站 · 本站内容纯属娱乐，生物形象如有雷同，纯属巧合</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
