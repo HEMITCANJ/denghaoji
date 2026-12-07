@@ -13,3 +13,6 @@
 ## 此生物官方档案由[数据丢失]提供,如有雷同纯属巧合
 # 归档
 ## safe and boring
+# 参考
+### [翻转卡牌](https://uiverse.io/joe-watson-sbf/little-goat-24)
+### [设计风格](github.com/design-md/apple/DESIGN.md)
