@@ -174,6 +174,72 @@
     color: #ffb9a6;
   }
 
+  /* From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/little-goat-24
+     MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson) */
+  .dng-flip-card {
+    background-color: transparent;
+    width: 190px;
+    height: 254px;
+    perspective: 1000px;
+    font-family: sans-serif;
+    justify-self: center;
+  }
+
+  .dng-flip-title {
+    font-size: 1.5em;
+    font-weight: 900;
+    text-align: center;
+    margin: 0;
+  }
+
+  .dng-flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+
+  .dng-flip-card:hover .dng-flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .dng-flip-card-front, .dng-flip-card-back {
+    box-shadow: 0 8px 14px 0 rgba(0,0,0,0.2);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border: 1px solid coral;
+    border-radius: 1rem;
+  }
+
+  .dng-flip-card-front {
+    background: linear-gradient(120deg, bisque 60%, rgb(255, 231, 222) 88%,
+       rgb(255, 211, 195) 40%, rgba(255, 127, 80, 0.603) 48%);
+    color: coral;
+  }
+
+  .dng-flip-card-back {
+    background: linear-gradient(120deg, rgb(255, 174, 145) 30%, coral 88%,
+       bisque 40%, rgb(255, 185, 160) 78%);
+    color: white;
+    transform: rotateY(180deg);
+  }
+
+  .dng-flip-card-back p {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+  }
+
   footer {
     text-align: center;
     color: var(--muted);
@@ -227,22 +293,56 @@
       邓浩鸡生物，学名不详（因为它拒绝配合任何命名仪式），是一种集<strong>烦人、暴躁、脑回路清奇</strong>
       于一身的奇特物种。以下是它的四大核心特征：
     </p>
+    <!-- From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/little-goat-24
+         MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson) -->
     <div class="cards">
-      <div class="card">
-        <h3>特征一：极度烦人</h3>
-        <p>没有边界感，没有中场休息。你吃饭它骂，你走路它骂，你戴上耳机它骂得更大声。</p>
+      <div class="dng-flip-card">
+        <div class="dng-flip-card-inner">
+          <div class="dng-flip-card-front">
+            <p class="dng-flip-title">极度烦人</p>
+            <p>悬停翻转</p>
+          </div>
+          <div class="dng-flip-card-back">
+            <p class="dng-flip-title">特征一</p>
+            <p>没有边界感，没有中场休息。你吃饭它骂，你走路它骂，你戴上耳机它骂得更大声。</p>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>特征二：出口成脏</h3>
-        <p>语言库里 99% 是脏话，剩下 1% 是用来组织下一句脏话的连接词。字幕组看到它直接罢工。</p>
+      <div class="dng-flip-card">
+        <div class="dng-flip-card-inner">
+          <div class="dng-flip-card-front">
+            <p class="dng-flip-title">出口成脏</p>
+            <p>悬停翻转</p>
+          </div>
+          <div class="dng-flip-card-back">
+            <p class="dng-flip-title">特征二</p>
+            <p>语言库里 99% 是脏话，剩下 1% 是用来组织下一句脏话的连接词。字幕组看到它直接罢工。</p>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>特征三：脑回路惊奇</h3>
-        <p>它的逻辑永远异于常人：你夸它，它骂你；你沉默，它骂你；你道歉，它骂得更起劲。</p>
+      <div class="dng-flip-card">
+        <div class="dng-flip-card-inner">
+          <div class="dng-flip-card-front">
+            <p class="dng-flip-title">脑回路惊奇</p>
+            <p>悬停翻转</p>
+          </div>
+          <div class="dng-flip-card-back">
+            <p class="dng-flip-title">特征三</p>
+            <p>它的逻辑永远异于常人：你夸它，它骂你；你沉默，它骂你；你道歉，它骂得更起劲。</p>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>特征四：静止触发</h3>
-        <p>最可怕的一点——你站着一动不动，它都会骂你。站立本身，在它的世界观里就是一种挑衅。</p>
+      <div class="dng-flip-card">
+        <div class="dng-flip-card-inner">
+          <div class="dng-flip-card-front">
+            <p class="dng-flip-title">静止触发</p>
+            <p>悬停翻转</p>
+          </div>
+          <div class="dng-flip-card-back">
+            <p class="dng-flip-title">特征四</p>
+            <p>最可怕的一点——你站着一动不动，它都会骂你。站立本身，在它的世界观里就是一种挑衅。</p>
+          </div>
+        </div>
       </div>
     </div>
 
